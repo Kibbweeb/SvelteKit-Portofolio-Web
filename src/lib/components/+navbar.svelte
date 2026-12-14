@@ -1,99 +1,74 @@
 <script lang="ts">
+	const zones = [
+		{ label: 'Duelist', id: 'about' },
+		{ label: 'Duel Log', id: 'experience' },
+		{ label: 'Extra Deck', id: 'projects' },
+		{ label: 'Invoke', id: 'contacts' }
+	];
 
+	let mobileMenuOpen = $state(false);
 
-  let mobileMenuOpen = false;
-
-  function toggleMobileMenu() {
-    mobileMenuOpen = !mobileMenuOpen;
-  }
-
-  function closeMenu() {
-    mobileMenuOpen = false;
-  }
+	function go(event: MouseEvent, id: string) {
+		event.preventDefault();
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+		mobileMenuOpen = false;
+	}
 </script>
 
-<nav class="block w-full px-4 py-0 mx-auto text-white lg:px-8 lg:py-3 sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
-  <div class="container flex flex-wrap items-center justify-between mx-auto text-gray-100 max-w-5xl">
-    <a href="/"
-      class="mr-4 block cursor-pointer py-2 text-xl text-white font-orbitron font-bold">  
-      Kibbweeb
-    </a>
-    
-    <!-- Desktop Menu -->
-    <div class="hidden lg:block">
-      <ul class="flex flex-col gap-2 mt-2 mb-4 lg:mb-0 lg:mt-0 lg:flex-row lg:items-center lg:gap-6">
-        <li class="flex items-center p-1 text-sm gap-x-2 text-white font-mono">
-          <a href="#about" onclick={(e) => { e.preventDefault(); document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }); }} class="flex items-center hover:text-indigo-400 transition-colors duration-300 ease-in-out">
-            About
-          </a>
-        </li>
-        <li class="flex items-center p-1 text-sm gap-x-2 text-white font-mono">
-          <a href="#projects" onclick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }} class="flex items-center hover:text-indigo-400 transition-colors duration-300 ease-in-out">
-            Projects
-          </a>
-        </li>
-        <li class="flex items-center p-1 text-sm gap-x-2 text-white font-mono">
-          <a href="#contacts" onclick={(e) => { e.preventDefault(); document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth' }); }} class="flex items-center hover:text-indigo-400 transition-colors duration-300 ease-in-out">
-            Contacts
-          </a>
-        </li>
-      </ul>
-    </div>
+<nav
+	class="sticky top-0 z-50 w-full border-b border-brass/20 bg-void/85 backdrop-blur-md"
+	aria-label="Sections"
+>
+	<div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between px-4 py-3">
+		<a href="/" class="font-orbitron text-lg font-bold tracking-wide text-ink">
+			KIBBWEB<span class="text-graffiti">.</span>
+		</a>
 
-    <!-- Mobile Menu Button -->
-    <button
-      onclick={toggleMobileMenu}
-      class="lg:hidden text-white hover:text-indigo-400 transition-colors duration-300 ease-in-out p-2"
-      aria-label="Toggle menu"
-    >
-      <svg
-        class="w-8 h-8"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {#if mobileMenuOpen}
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        {:else}
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        {/if}
-      </svg>
-    </button>
-  </div>
+		<ul class="hidden items-center gap-2 lg:flex">
+			{#each zones as zone (zone.id)}
+				<li>
+					<a
+						href="#{zone.id}"
+						onclick={(e) => go(e, zone.id)}
+						class="block rounded-sm border border-transparent px-3 py-1.5 font-mono text-[11px] tracking-[0.15em] text-muted uppercase transition-colors hover:border-brass/40 hover:text-ink"
+					>
+						{zone.label}
+					</a>
+				</li>
+			{/each}
+		</ul>
 
-  <!-- Mobile Menu -->
-  {#if mobileMenuOpen}
-    <div class="lg:hidden bg-transparent">
-      <ul class="flex flex-col gap-2 px-4 py-4">
-        <li class="flex items-center p-2 text-sm gap-x-2 text-white font-mono">
-          <a
-            href="#about"
-            onclick={(e) => { e.preventDefault(); document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }); closeMenu(); }}
-            class="flex items-center hover:text-indigo-400 transition-colors duration-300 ease-in-out w-full"
-          >
-            About
-          </a>
-        </li>
-        <li class="flex items-center p-2 text-sm gap-x-2 text-white font-mono">
-          <a
-            href="#projects"
-            onclick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); closeMenu(); }}
-            class="flex items-center hover:text-indigo-400 transition-colors duration-300 ease-in-out w-full"
-          >
-            Projects
-          </a>
-        </li>
-        <li class="flex items-center p-2 text-sm gap-x-2 text-white font-mono">
-          <a
-            href="#contacts"
-            onclick={(e) => { e.preventDefault(); document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth' }); closeMenu(); }}
-            class="flex items-center hover:text-indigo-400 transition-colors duration-300 ease-in-out w-full"
-          >
-            Contacts
-          </a>
-        </li>
-      </ul>
-    </div>
-  {/if}
+		<button
+			type="button"
+			onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
+			class="p-2 text-ink transition-colors hover:text-sigil lg:hidden"
+			aria-label="Toggle menu"
+			aria-expanded={mobileMenuOpen}
+		>
+			<svg class="size-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+				{#if mobileMenuOpen}
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12" />
+				{:else}
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+				{/if}
+			</svg>
+		</button>
+	</div>
+
+	{#if mobileMenuOpen}
+		<ul class="border-t border-brass/20 px-4 py-3 lg:hidden">
+			{#each zones as zone (zone.id)}
+				<li>
+					<a
+						href="#{zone.id}"
+						onclick={(e) => go(e, zone.id)}
+						class="block py-2 font-mono text-[11px] tracking-[0.15em] text-muted uppercase hover:text-ink"
+					>
+						{zone.label}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	{/if}
 </nav>

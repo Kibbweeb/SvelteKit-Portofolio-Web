@@ -1,6 +1,8 @@
-<footer class="bg-transparent rounded-base shadow-xs border border-default">
-    <div class="w-full mx-auto max-w-7xl p-4 mt-3 lg:mt-6 flex justify-center">
-      <span class="text-sm text-white font-mono text-body text-center">© 2025 <a href="#top" class="hover:underline">Kibbweeb</a>. All Rights Reserved.
-    </span>
-    </div>
+<footer class="mt-16 border-t border-brass/20">
+	<div class="mx-auto flex max-w-5xl flex-col items-center gap-2 px-4 py-6">
+		<span class="font-mono text-[10px] tracking-[0.3em] text-brass/70 uppercase">End Phase</span>
+		<span class="font-mono text-xs text-muted">
+			© 2026 <a href="/" class="text-ink hover:text-sigil">Kibbweeb</a>. All rights reserved.
+		</span>
+	</div>
 </footer>

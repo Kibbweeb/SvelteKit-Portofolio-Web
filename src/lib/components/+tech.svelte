@@ -5,13 +5,13 @@
 <div class="max-w-4xl mx-auto px-5 mt-20">
     <div class="flex flex-col justify-center">
         <div class="text-center">
-            <h2 class="font-semibold text-2xl font-mono text-white">Used Technologies</h2>
-            <p class="max-w-md mx-auto mt-2 text-gray-500 font-grotesk">
-                Here are some of the technologies and tools that I have experience with and frequently use in my projects.
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <h2 class="font-orbitron text-2xl font-bold text-ink">Technologies</h2>
+                <span class="zone-chip">Deck List</span>
+            </div>
+            <p class="max-w-md mx-auto mt-2 text-muted font-grotesk">
+                Tools I actually run, and how often I reach for them.
             </p>
-            <span class="max-w-md mx-auto mt-2 text-gray-500 text-sm font-grotesk">
-                (The bars below each icon indicate my proficiency level with each technology.)
-            </span>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-5 gap-y-10 gap-x-6 mt-8 justify-items-center">
@@ -22,7 +22,7 @@
                         <path d={siReact.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 45%"></div>
                 </div>
             </div>
@@ -33,7 +33,7 @@
                         <path d={siGo.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 82%"></div>
                 </div>
             </div>
@@ -44,7 +44,7 @@
                         <path d={siSvelte.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 70%"></div>
                 </div>
             </div>
@@ -55,7 +55,7 @@
                         <path d={siTailwindcss.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 80%"></div>
                 </div>
             </div>
@@ -66,7 +66,7 @@
                         <path d={siHtml5.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 85%"></div>
                 </div>
             </div>
@@ -77,7 +77,7 @@
                         <path d={siCss.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 50%"></div>
                 </div>
             </div>
@@ -88,7 +88,7 @@
                         <path d={siJavascript.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 72%"></div>
                 </div>
             </div>
@@ -99,7 +99,7 @@
                         <path d={siCplusplus.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 86%"></div>
                 </div>
             </div>
@@ -110,7 +110,7 @@
                         <path d={siPostgresql.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 87%"></div>
                 </div>
             </div>
@@ -121,7 +121,7 @@
                         <path d={siGit.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 80%"></div>
                 </div>
             </div>
@@ -132,13 +132,13 @@
 <div class="max-w-4xl mx-auto px-5 mt-20">
     <div class="flex flex-col justify-center">
         <div class="text-center">
-            <h2 class="font-semibold text-2xl font-mono text-white">What I'm Currently Learning</h2>
-            <p class="max-w-md mx-auto mt-2 text-gray-500 font-grotesk">
-                Here are some of the technologies and tools that I am currently focusing on to enhance my skills.
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <h2 class="font-orbitron text-2xl font-bold text-ink">Currently Learning</h2>
+                <span class="zone-chip">Side Deck</span>
+            </div>
+            <p class="max-w-md mx-auto mt-2 text-muted font-grotesk">
+                Tools I am still leveling up, one duel at a time.
             </p>
-            <span class="max-w-md mx-auto mt-2 text-gray-500 text-sm font-grotesk">
-                (The bars below each icon indicate my learning progress with each technology.)
-            </span>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 mt-8 justify-items-center">
@@ -149,7 +149,7 @@
                         <path d={siNodedotjs.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 15%"></div>
                 </div>
             </div>
@@ -160,7 +160,7 @@
                         <path d={siTypescript.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 35%"></div>
                 </div>
             </div>
@@ -171,7 +171,7 @@
                         <path d={siDocker.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 60%"></div>
                 </div>
             </div>
@@ -182,7 +182,7 @@
                         <path d={siRedis.path} />
                     </svg>
                 </div>
-                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
                     <div class="h-full rounded-full bg-current" style="width: 5%"></div>
                 </div>
             </div>

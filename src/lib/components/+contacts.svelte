@@ -1,49 +1,58 @@
-<script>
-    import { siGmail, siGithub, siInstagram  } from "simple-icons";
+<script lang="ts">
+	import { siGmail, siGithub, siInstagram } from 'simple-icons';
+	import { contacts } from '$lib/data';
+
+	const icons = {
+		mail: { hex: siGmail.hex, path: siGmail.path },
+		// GitHub's brand mark is near-black; on the dark plate it needs to be light
+		github: { hex: 'e6edf7', path: siGithub.path },
+		instagram: { hex: siInstagram.hex, path: siInstagram.path }
+	};
 </script>
-    
-<div class="container px-6 py-12 mx-auto mt-15" id="contacts">
-    <div class="text-center">
-        <h2 class="font-semibold text-2xl font-mono text-white">Contact Me</h2>
 
-        <p class="mt-3 text-gray-500 font-grotesk">Feel free to reach out through any of these channels.</p>
-    </div>
+<section id="contacts" class="relative mx-auto mt-24 w-5/6 max-w-4xl scroll-mt-24 pb-10">
+	<div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+		<div
+			class="sigil-ring absolute top-1/2 left-1/2 size-[34rem] -translate-x-1/2 -translate-y-1/2 opacity-30"
+		></div>
+	</div>
 
-    <div class="grid grid-cols-1 gap-12 mt-10 sm:grid-cols-2 lg:grid-cols-3 text-center max-w-3xl mx-auto">
-        <a href="mailto:syakiebinsyirahi326@gmail.com" class="p-4 rounded-lg bg-transparent hover:bg-gray-900/30 transition-colors">
-            <span class="inline-block p-3 text-white rounded-lg bg-red-600/80">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor">
-                    <path d={siGmail.path} />
-                </svg>
-            </span>
+	<header class="text-center">
+		<div class="flex flex-wrap items-center justify-center gap-3">
+			<h2 class="font-orbitron text-2xl font-bold text-ink">Contact</h2>
+			<span class="zone-chip">Invocation</span>
+		</div>
+		<p class="mt-2 font-grotesk text-sm text-muted">Open a channel.</p>
+	</header>
 
-            <h2 class="mt-4 text-base font-medium text-white font-grotesk">Email</h2>
-            <p class="mt-2 text-sm text-gray-400 font-grotesk">Contact me by email.</p>
-            <p class="mt-2 text-sm text-blue-400 font-grotesk">syakiebinsyirahi326@gmail.com</p>
-        </a>
+	<ul class="mt-10 grid gap-4 sm:grid-cols-3">
+		{#each contacts as contact (contact.label)}
+			<li>
+				<a
+					href={contact.href}
+					target={contact.href.startsWith('mailto:') ? undefined : '_blank'}
+					rel="noopener noreferrer"
+					class="group flex h-full flex-col items-center gap-3 rounded-md border border-brass/25 bg-obsidian p-5 text-center transition-colors hover:border-sigil/70"
+				>
+					<span
+						class="grid size-10 place-items-center rounded-md border border-brass/30 transition-transform group-hover:-translate-y-0.5"
+						style="color: #{icons[contact.icon].hex}"
+					>
+						<svg
+							role="img"
+							viewBox="0 0 24 24"
+							aria-label={contact.label}
+							class="size-5"
+							fill="currentColor"
+						>
+							<path d={icons[contact.icon].path} />
+						</svg>
+					</span>
 
-        <a href="https://github.com/Kibbweeb" target="_blank" rel="noopener noreferrer" class="p-4 rounded-lg bg-transparent hover:bg-gray-900/30 transition-colors">
-            <span class="inline-block p-3 text-white rounded-lg bg-gray-800">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor">
-                    <path d={siGithub.path} />
-                </svg>
-            </span>
-            
-            <h2 class="mt-4 text-base font-medium text-white font-grotesk">GitHub</h2>
-            <p class="mt-2 text-sm text-gray-400 font-grotesk">Check out my repositories.</p>
-            <p class="mt-2 text-sm text-blue-400 font-grotesk">@Kibbweeb</p>
-        </a>
-
-        <a href="https://instagram.com/kibbweeb_" target="_blank" rel="noopener noreferrer" class="p-4 rounded-lg bg-transparent hover:bg-gray-900/30 transition-colors">
-            <span class="inline-block p-3 text-white rounded-lg bg-linear-to-br from-purple-600 via-pink-600 to-orange-500">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor">
-                    <path d={siInstagram.path} />
-                </svg>
-            </span>
-            
-            <h2 class="mt-4 text-base font-medium text-white font-grotesk">Instagram</h2>
-            <p class="mt-2 text-sm text-gray-400 font-grotesk">Follow me on Instagram.</p>
-            <p class="mt-2 text-sm text-blue-400 font-grotesk">@kibbweeb_</p>
-        </a>
-    </div>
-</div>
+					<span class="font-orbitron text-sm text-ink">{contact.label}</span>
+					<span class="font-mono text-[10px] break-all text-muted">{contact.value}</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
+</section>

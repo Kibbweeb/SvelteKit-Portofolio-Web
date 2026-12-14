@@ -1,34 +1,106 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..700;1,400..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
 @import 'tailwindcss';
 @tailwind utilities;
 
-@keyframes meteor {
-  0% {
-    transform: rotate(215deg) translateX(0);
-    opacity: 1;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(215deg) translateX(-800px);
-    opacity: 0;
-  }
+@theme {
+    --font-grotesk: 'Archivo', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    --font-orbitron: 'Cinzel', serif;
+
+    --color-void: #070d1a;
+    --color-obsidian: #0f1d33;
+    --color-graffiti: #5b93ff;
+    --color-brass: #e8b04b;
+    --color-sigil: #b8f4ff;
+    --color-ink: #f4f8ff;
+    --color-muted: #a7bcd6;
 }
 
-.meteor-item {
-  animation: meteor var(--meteor-duration, 5s) linear var(--meteor-delay, 0s) infinite !important;
+body {
+    background-color: var(--color-void);
+    background-image: radial-gradient(
+        70rem 45rem at 50% -8rem,
+        rgba(91, 147, 255, 0.22),
+        transparent 70%
+    );
+    background-repeat: no-repeat;
 }
 
 html {
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
+    scrollbar-color: var(--color-brass) var(--color-void);
 }
 
-@theme {
-    --font-grotesk: 'Space Grotesk', sans-serif;
-    --font-mono: 'Space Mono', monospace;
-    --font-orbitron: 'Orbitron', sans-serif;
+@keyframes mote {
+    0% {
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.65;
+    }
+    85% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-38vh);
+        opacity: 0;
+    }
+}
+
+.mote-item {
+    animation: mote var(--mote-duration, 20s) linear var(--mote-delay, 0s) infinite !important;
+}
+
+.zone-chip {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-brass);
+    border: 1px solid color-mix(in srgb, var(--color-brass) 45%, transparent);
+    border-radius: 2px;
+    padding: 0.15rem 0.4rem;
+    white-space: nowrap;
+}
+
+::selection {
+    background: var(--color-graffiti);
+    color: var(--color-void);
+}
+
+.sigil-ring {
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            transparent 0 14deg,
+            color-mix(in srgb, var(--color-graffiti) 26%, transparent) 14deg 15deg
+        ),
+        radial-gradient(
+            circle,
+            transparent 47%,
+            color-mix(in srgb, var(--color-brass) 40%, transparent) 47.3% 47.6%,
+            transparent 48%
+        );
+    -webkit-mask-image: radial-gradient(circle, #000 0 55%, transparent 63%);
+    mask-image: radial-gradient(circle, #000 0 55%, transparent 63%);
+    animation: sigil-spin 180s linear infinite;
+}
+
+@keyframes sigil-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .mote-item,
+    .sigil-ring {
+        animation: none !important;
+    }
 }

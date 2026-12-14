@@ -1,50 +1,69 @@
-<script>
-    import {Github, Linkedin, Mail} from 'lucide-svelte';
-    
-    let showMore = false;
-    
-    function toggleMore() {
-        showMore = !showMore;
-    }
+<script lang="ts">
+	import { Github, Mail } from 'lucide-svelte';
+	import DuelCard from './DuelCard.svelte';
+	import { profile } from '$lib/data';
 
+	let showMore = $state(false);
 </script>
 
-  <div class="flex items-center justify-center px-4 mt-20 w-full mx-auto relative z-10" id="about">
-    <div class="z-10 text-center max-w-4xl">
-      <div class="flex items-center justify-center gap-4 mb-6">
-        <a href="https://github.com/Kibbweeb" target="_blank" rel="noopener noreferrer" class="text-white hover:text-indigo-400 transition-all duration-300 ease-in-out transform hover:scale-110">
-          <Github size={40} />
-        </a>
-        <a href="mailto:syakiebinsyirahi326@gmail.com" target="_blank" rel="noopener noreferrer" class="text-white hover:text-indigo-400 transition-all duration-300 ease-in-out transform hover:scale-110">
-          <Mail size={40} />
-        </a>
-      </div>
-      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-balance text-white font-orbitron mb-6">
-        Ahmad Syakiebul Insyirahi
-      </h1>
+<section id="about" class="mx-auto mt-16 w-5/6 max-w-6xl scroll-mt-24">
+	<div class="grid items-center gap-10 lg:grid-cols-[320px_1fr] lg:gap-14">
+		<DuelCard
+			class="mx-auto w-[280px] sm:w-[300px]"
+			title={profile.name}
+			attribute="LIGHT"
+			kind="Duelist / Effect"
+			level={4}
+			glyph="ASI"
+			body={profile.role}
+			atk="2500"
+			def="2100"
+		/>
 
-      <span class="inline-block bg-linear-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent text-base font-semibold font-mono">
-         i swear i'm a good developer, trust me bro
-      </span>
+		<div class="text-center lg:text-left">
+			<h1 class="font-orbitron text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+				{profile.name}
+			</h1>
 
-      <p class="mt-8 text-lg font-medium text-pretty text-gray-300 lg:text-xl font-mono">
-        I'm Ahmad Syakiebul Insyirahi, a student who enjoys learning new technologies and building web applications.
-        {#if showMore}
-          <span class="transition-opacity duration-300 text-md lg:text-lg font-grotesk">
-            <br><br><br>
-            I am currently navigating and surviving as an Informatics Engineering undergraduate at the State University of Surabaya (Unesa). <br><br>
-            My journey started with a curiosity for how things work, which quickly turned into a passion for Backend Development. While many admire the paint on the walls, I’m the one obsessed with the foundation. I genuinely enjoy the 'invisible magic' of development—architecting efficient databases, writing clean APIs, and ensuring that a system remains scalable even when the user base grows. For me, there is a distinct satisfaction in knowing that the engine under the hood is purring perfectly. <br><br>
+			<p class="mt-4 inline-block bg-graffiti/10 px-3 py-2 font-mono text-sm text-ink">
+				{profile.tagline}
+			</p>
 
-            However, I don't plan to stay hidden in the server room forever. <br><br>
+			<div class="mx-auto mt-6 max-w-lg space-y-3 font-grotesk text-sm leading-relaxed text-muted lg:mx-0">
+				<p>{profile.bio[0]}</p>
+				{#if showMore}
+					{#each profile.bio.slice(1) as paragraph}
+						<p>{paragraph}</p>
+					{/each}
+				{/if}
+			</div>
 
-            My long-term ambition is to evolve into a proficient Full-Stack Developer. I believe that to build truly seamless web experiences, one must understand the journey of a byte from the database all the way to the user's screen. I am currently bridging the gap between robust logic and dynamic design, aiming to craft applications that are not only powerful in performance but also intuitive and beautiful in interaction.<br><br>
+			<button
+				type="button"
+				onclick={() => (showMore = !showMore)}
+				class="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-brass transition-colors hover:text-sigil"
+				aria-expanded={showMore}
+			>
+				{showMore ? '— Collapse' : '+ Read More'}
+			</button>
 
-            In short? I’m building the heavy machinery today so I can drive the whole car tomorrow. I’m always open to discussing new technologies, complex architectural challenges, or just the best way to center a div.
-          </span>
-        {/if}
-      </p>
-      <button on:click={toggleMore} class="mt-4 text-blue-600 hover:text-blue-400 focus:outline-none transition-colors duration-200 font-grotesk">
-        {showMore ? 'Hide' : 'Read More'}
-      </button>
-    </div>
-  </div>
+			<div class="mt-6 flex items-center justify-center gap-3 lg:justify-start">
+				{#each profile.links as link (link.href)}
+					<a
+						href={link.href}
+						target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+						rel="noopener noreferrer"
+						aria-label={link.label}
+						class="grid size-10 place-items-center rounded-md border border-brass/30 text-ink transition-colors hover:border-sigil hover:text-sigil"
+					>
+						{#if link.label === 'GitHub'}
+							<Github size={18} />
+						{:else}
+							<Mail size={18} />
+						{/if}
+					</a>
+				{/each}
+			</div>
+		</div>
+	</div>
+</section>
