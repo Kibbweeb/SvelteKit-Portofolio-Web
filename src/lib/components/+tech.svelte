@@ -1,192 +1,95 @@
-<script>
-    import { siReact, siGo, siSvelte, siTailwindcss, siHtml5, siCss, siJavascript, siCplusplus, siPostgresql, siGit, siNodedotjs, siDocker, siTypescript, siRedis } from 'simple-icons';
+<script lang="ts">
+	import {
+		siReact,
+		siGo,
+		siSvelte,
+		siTailwindcss,
+		siHtml5,
+		siCss,
+		siJavascript,
+		siCplusplus,
+		siPostgresql,
+		siGit,
+		siNodedotjs,
+		siTypescript,
+		siDocker,
+		siRedis,
+		siVite,
+		siPython,
+		siFastapi,
+		siSupabase,
+		siMongodb,
+		siApachespark,
+		siApachehadoop
+	} from 'simple-icons';
+
+	const deck = [
+		{ icon: siReact, pct: 45 },
+		{ icon: siGo, pct: 82 },
+		{ icon: siSvelte, pct: 70 },
+		{ icon: siTailwindcss, pct: 80 },
+		{ icon: siHtml5, pct: 85 },
+		{ icon: siCss, pct: 50 },
+		{ icon: siJavascript, pct: 72 },
+		{ icon: siCplusplus, pct: 86 },
+		{ icon: siPostgresql, pct: 87 },
+		{ icon: siGit, pct: 80 }
+	];
+
+	const sideDeck = [
+		{ icon: siNodedotjs, pct: 15 },
+		{ icon: siTypescript, pct: 35 },
+		{ icon: siDocker, pct: 60 },
+		{ icon: siRedis, pct: 5 },
+		{ icon: siVite, pct: 60 },
+		{ icon: siPython, pct: 55 },
+		{ icon: siFastapi, pct: 45 },
+		{ icon: siSupabase, pct: 40 },
+		{ icon: siMongodb, pct: 40 },
+		{ icon: siApachespark, pct: 30 },
+		{ icon: siApachehadoop, pct: 25 }
+	];
 </script>
 
-<div class="max-w-4xl mx-auto px-5 mt-20">
-    <div class="flex flex-col justify-center">
-        <div class="text-center">
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <h2 class="font-orbitron text-2xl font-bold text-ink">Technologies</h2>
-                <span class="zone-chip">Deck List</span>
-            </div>
-            <p class="max-w-md mx-auto mt-2 text-muted font-grotesk">
-                Tools I actually run, and how often I reach for them.
-            </p>
-        </div>
+{#snippet deckSection(title: string, chip: string, blurb: string, cols: string, items: typeof deck)}
+	<section class="mx-auto mt-20 max-w-4xl px-5">
+		<header class="text-center">
+			<div class="flex flex-wrap items-center justify-center gap-3">
+				<h2 class="font-orbitron text-2xl font-bold text-ink">{title}</h2>
+				<span class="zone-chip">{chip}</span>
+			</div>
+			<p class="mx-auto mt-2 max-w-md font-grotesk text-muted">{blurb}</p>
+		</header>
 
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-y-10 gap-x-6 mt-8 justify-items-center">
+		<div class="mt-8 grid gap-x-6 gap-y-10 justify-items-center {cols}">
+			{#each items as { icon, pct } (icon.slug)}
+				<div class="group flex w-24 flex-col items-center gap-3" style="color: #{icon.hex}" title={icon.title}>
+					<div class="flex size-16 cursor-pointer items-center justify-center transition-transform hover:scale-110">
+						<svg role="img" viewBox="0 0 24 24" aria-label={icon.title} fill="currentColor" class="size-16">
+							<path d={icon.path} />
+						</svg>
+					</div>
+					<div class="h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
+						<div class="h-full rounded-full bg-current" style="width: {pct}%"></div>
+					</div>
+				</div>
+			{/each}
+		</div>
+	</section>
+{/snippet}
 
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siReact.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siReact.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 45%"></div>
-                </div>
-            </div>
+{@render deckSection(
+	'Technologies',
+	'Deck List',
+	'Tools I actually run, and how often I reach for them.',
+	'grid-cols-2 md:grid-cols-5',
+	deck
+)}
 
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siGo.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siGo.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 82%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siSvelte.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siSvelte.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 70%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siTailwindcss.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siTailwindcss.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 80%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siHtml5.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siHtml5.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 85%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siCss.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siCss.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 50%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siJavascript.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siJavascript.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 72%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siCplusplus.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siCplusplus.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 86%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siPostgresql.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siPostgresql.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 87%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siGit.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siGit.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 80%"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="max-w-4xl mx-auto px-5 mt-20">
-    <div class="flex flex-col justify-center">
-        <div class="text-center">
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <h2 class="font-orbitron text-2xl font-bold text-ink">Currently Learning</h2>
-                <span class="zone-chip">Side Deck</span>
-            </div>
-            <p class="max-w-md mx-auto mt-2 text-muted font-grotesk">
-                Tools I am still leveling up, one duel at a time.
-            </p>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 mt-8 justify-items-center">
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siNodedotjs.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siNodedotjs.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 15%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siTypescript.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siTypescript.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 35%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siDocker.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siDocker.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 60%"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col items-center gap-3 w-24 group" style="color: #{siRedis.hex}">
-                <div class="hover:scale-110 transition-transform cursor-pointer w-16 h-16 flex items-center justify-center">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-16 h-16">
-                        <path d={siRedis.path} />
-                    </svg>
-                </div>
-                <div class="w-full bg-ink/10 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full bg-current" style="width: 5%"></div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
+{@render deckSection(
+	'Currently Learning',
+	'Side Deck',
+	'Tools I am still leveling up, one duel at a time.',
+	'grid-cols-2 md:grid-cols-4',
+	sideDeck
+)}

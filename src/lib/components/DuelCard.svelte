@@ -7,7 +7,7 @@
 		kind?: string;
 		level?: number;
 		glyph?: string;
-		art?: { src: string; alt: string };
+		art?: { src: string; alt: string; position?: string };
 		body?: string;
 		materials?: Material[];
 		atk?: string;
@@ -83,7 +83,14 @@
 			{#if faceDown}
 				<span class="font-mono text-[10px] tracking-[0.3em] text-brass/70">SET</span>
 			{:else if art}
-				<img class="art-img" src={art.src} alt={art.alt} loading="lazy" decoding="async" />
+				<img
+					class="art-img"
+					src={art.src}
+					alt={art.alt}
+					loading="lazy"
+					decoding="async"
+					style:object-position={art.position ?? 'center'}
+				/>
 			{:else}
 				<span class="glyph">{glyph}</span>
 			{/if}

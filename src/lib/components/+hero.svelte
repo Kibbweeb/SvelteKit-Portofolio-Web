@@ -14,6 +14,7 @@
 			attribute="LIGHT"
 			kind="Duelist / Effect"
 			level={4}
+			art={profile.photo}
 			glyph="ASI"
 			body={profile.role}
 			atk="2500"

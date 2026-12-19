@@ -1,6 +1,13 @@
-# SvelteKit Portfolio Web
+# Kibbweeb — Portfolio Web
 
-A portfolio website built with SvelteKit and Vite.
+Portfolio website for Ahmad Syakiebul Insyirahi (Kibbweeb), built with SvelteKit 5, Tailwind CSS v4, and Vite.
+
+## Stack
+
+- **Framework:** SvelteKit (Svelte 5 runes) + TypeScript
+- **Styling:** Tailwind CSS v4 with a custom theme in `src/routes/layout.css`
+- **Icons:** simple-icons, lucide-svelte
+- **Content:** everything lives in `src/lib/data.ts` (profile, experience, projects, contacts)
 
 ## 🚀 How to Run
 
@@ -30,3 +37,45 @@ npm run build
 ```bash
 npm run preview
 ```
+
+### Type Check & Lint
+
+```bash
+npm run check
+npm run lint
+```
+
+## Editing Content
+
+- **Profile, bio, links:** `profile` in `src/lib/data.ts`
+- **Experience / awards:** `experience` in `src/lib/data.ts`
+- **Projects:** `projects` in `src/lib/data.ts`; screenshots live in `src/lib/assets/projects/`
+- **Tech decks:** `deck` and `sideDeck` in `src/lib/components/+tech.svelte`
+- **Contacts:** `contacts` in `src/lib/data.ts`
+- **SEO / meta tags:** `src/app.html`
+
+## Structure
+
+```text
+src/
+├── app.html                 # HTML shell, meta tags
+├── lib/
+│   ├── data.ts              # All site content
+│   ├── assets/              # Profile photo, project screenshots
+│   └── components/
+│       ├── +navbar.svelte
+│       ├── +hero.svelte     # About section
+│       ├── +detail.svelte   # Experience timeline
+│       ├── +tech.svelte     # Tech decks
+│       ├── +projects.svelte # Project grid
+│       ├── DuelCard.svelte  # Trading-card component
+│       ├── +contacts.svelte
+│       ├── +footer.svelte
+│       └── +motes.svelte
+└── routes/
+    ├── +layout.svelte
+    ├── +page.svelte
+    └── layout.css           # Tailwind import + theme tokens
+```
+
+The `addition/` folder holds the raw source material (project READMEs, screenshots, profile photo) used to build the content.

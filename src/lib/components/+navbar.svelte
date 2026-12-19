@@ -22,7 +22,7 @@
 >
 	<div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between px-4 py-3">
 		<a href="/" class="font-orbitron text-lg font-bold tracking-wide text-ink">
-			KIBBWEB<span class="text-graffiti">.</span>
+			KIBBWEEB<span class="text-graffiti">.</span>
 		</a>
 
 		<ul class="hidden items-center gap-2 lg:flex">
