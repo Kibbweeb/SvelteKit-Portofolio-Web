@@ -49,10 +49,14 @@ npm run lint
 
 - **Profile, bio, links:** `profile` in `src/lib/data.ts`
 - **Experience / awards:** `experience` in `src/lib/data.ts`
-- **Projects:** `projects` in `src/lib/data.ts`; screenshots live in `src/lib/assets/projects/`
+- **Projects:** `projects` in `src/lib/data.ts`, one Attribute per project; `setCard` holds the free slot; screenshots live in `src/lib/assets/projects/`
 - **Tech decks:** `deck` and `sideDeck` in `src/lib/components/+tech.svelte`
 - **Contacts:** `contacts` in `src/lib/data.ts`
 - **SEO / meta tags:** `src/app.html`
+
+## Theme
+
+Based on the Invoked archetype. Each section borrows a card: Effect (hero), the invoker's robe (experience), Spell (tech), Fusion (projects), Link (contact). Frame and Attribute colours live in `src/routes/layout.css`. All artwork is drawn in SVG/CSS; no card scans are shipped.
 
 ## Structure
 
@@ -68,10 +72,10 @@ src/
 │       ├── +detail.svelte   # Experience timeline
 │       ├── +tech.svelte     # Tech decks
 │       ├── +projects.svelte # Project grid
-│       ├── DuelCard.svelte  # Trading-card component
+│       ├── DuelCard.svelte  # Effect and Fusion card
+│       ├── SummoningCircle.svelte
 │       ├── +contacts.svelte
-│       ├── +footer.svelte
-│       └── +motes.svelte
+│       └── +footer.svelte
 └── routes/
     ├── +layout.svelte
     ├── +page.svelte

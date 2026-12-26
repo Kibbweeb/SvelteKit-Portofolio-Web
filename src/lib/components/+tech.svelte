@@ -51,45 +51,55 @@
 	];
 </script>
 
-{#snippet deckSection(title: string, chip: string, blurb: string, cols: string, items: typeof deck)}
-	<section class="mx-auto mt-20 max-w-4xl px-5">
-		<header class="text-center">
-			<div class="flex flex-wrap items-center justify-center gap-3">
-				<h2 class="font-orbitron text-2xl font-bold text-ink">{title}</h2>
-				<span class="zone-chip">{chip}</span>
-			</div>
-			<p class="mx-auto mt-2 max-w-md font-grotesk text-muted">{blurb}</p>
-		</header>
-
-		<div class="mt-8 grid gap-x-6 gap-y-10 justify-items-center {cols}">
+{#snippet materials(title: string, blurb: string, items: typeof deck)}
+	<div class="textbox p-4 sm:p-6">
+		<h3 class="font-name text-3xl leading-none font-extrabold">{title}</h3>
+		<p class="mt-1.5">{blurb}</p>
+		<ul class="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
 			{#each items as { icon, pct } (icon.slug)}
-				<div class="group flex w-24 flex-col items-center gap-3" style="color: #{icon.hex}" title={icon.title}>
-					<div class="flex size-16 cursor-pointer items-center justify-center transition-transform hover:scale-110">
-						<svg role="img" viewBox="0 0 24 24" aria-label={icon.title} fill="currentColor" class="size-16">
-							<path d={icon.path} />
-						</svg>
+				<li class="flex items-center gap-3">
+					<svg viewBox="0 0 24 24" class="size-7 shrink-0" fill="currentColor" aria-hidden="true">
+						<path d={icon.path} />
+					</svg>
+					<div class="flex-1">
+						<p class="text-lg leading-tight font-bold">{icon.title}</p>
+						<div
+							class="mt-1 h-2 border border-ink bg-white/50"
+							role="meter"
+							aria-label={icon.title}
+							aria-valuenow={pct}
+							aria-valuemin="0"
+							aria-valuemax="100"
+						>
+							<div class="h-full bg-(--stock)" style="width: {pct}%"></div>
+						</div>
 					</div>
-					<div class="h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
-						<div class="h-full rounded-full bg-current" style="width: {pct}%"></div>
-					</div>
-				</div>
+				</li>
 			{/each}
-		</div>
-	</section>
+		</ul>
+	</div>
 {/snippet}
 
-{@render deckSection(
-	'Technologies',
-	'Deck List',
-	'Tools I actually run, and how often I reach for them.',
-	'grid-cols-2 md:grid-cols-5',
-	deck
-)}
-
-{@render deckSection(
-	'Currently Learning',
-	'Side Deck',
-	'Tools I am still leveling up, one duel at a time.',
-	'grid-cols-2 md:grid-cols-4',
-	sideDeck
-)}
+<section id="tech" class="scroll-mt-14 px-5 pt-28 sm:px-8">
+	<div class="frame frame-spell mx-auto max-w-6xl p-3 sm:p-5">
+		<header class="plate flex items-center justify-between gap-3 py-1.5 pr-2 pl-4 text-white">
+			<h2 class="text-[clamp(1.35rem,7vw,3rem)] font-extrabold">Technologies</h2>
+			<span class="seal w-9 text-lg sm:w-14 sm:text-3xl" data-attribute="SPELL" aria-hidden="true">
+				魔
+			</span>
+		</header>
+		<p class="px-3 py-2 text-right font-name text-2xl font-extrabold text-white">[Spell Card]</p>
+		<div class="grid gap-4 lg:grid-cols-2">
+			{@render materials(
+				'Main Deck',
+				'Tools I actually run, and how often I reach for them.',
+				deck
+			)}
+			{@render materials(
+				'Currently Learning',
+				'Tools I am still leveling up, one duel at a time.',
+				sideDeck
+			)}
+		</div>
+	</div>
+</section>

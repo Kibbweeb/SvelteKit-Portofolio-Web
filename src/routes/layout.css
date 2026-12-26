@@ -1,106 +1,175 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..700;1,400..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700;800&family=Alegreya:ital,wght@0,400..800;1,400..800&display=swap');
+/* subset to the seven seals printed on the cards: 闇光地水炎風魔 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&text=%E9%97%87%E5%85%89%E5%9C%B0%E6%B0%B4%E7%82%8E%E9%A2%A8%E9%AD%94&display=swap');
 @import 'tailwindcss';
 @tailwind utilities;
 
 @theme {
-    --font-grotesk: 'Archivo', sans-serif;
-    --font-mono: 'Space Mono', monospace;
-    --font-orbitron: 'Cinzel', serif;
+	/* wedge-cut small caps, the closest open face to the lettering on the cards */
+	--font-name: 'Alegreya SC', 'Palatino Linotype', serif;
+	--font-text: 'Alegreya', 'Palatino Linotype', serif;
+	--font-seal: 'Noto Serif JP', 'Yu Mincho', serif;
 
-    --color-void: #070d1a;
-    --color-obsidian: #0f1d33;
-    --color-graffiti: #5b93ff;
-    --color-brass: #e8b04b;
-    --color-sigil: #b8f4ff;
-    --color-ink: #f4f8ff;
-    --color-muted: #a7bcd6;
-}
-
-body {
-    background-color: var(--color-void);
-    background-image: radial-gradient(
-        70rem 45rem at 50% -8rem,
-        rgba(91, 147, 255, 0.22),
-        transparent 70%
-    );
-    background-repeat: no-repeat;
+	--color-night: #0a0d30;
+	--color-flame: #2f6bff;
+	--color-rite: #a8f0ff;
+	--color-robe: #f2ecdb;
+	--color-trim: #b8a660;
+	--color-ink: #120f1a;
+	--color-mist: #c3cdf3;
+	--color-seal: #c92a1c;
 }
 
 html {
-    scroll-behavior: smooth;
-    scrollbar-gutter: stable;
-    scrollbar-color: var(--color-brass) var(--color-void);
+	scroll-behavior: smooth;
+	scrollbar-gutter: stable;
+	scrollbar-color: var(--color-trim) var(--color-night);
 }
 
-@keyframes mote {
-    0% {
-        opacity: 0;
-    }
-    12% {
-        opacity: 0.65;
-    }
-    85% {
-        opacity: 0.4;
-    }
-    100% {
-        transform: translateY(-38vh);
-        opacity: 0;
-    }
-}
-
-.mote-item {
-    animation: mote var(--mote-duration, 20s) linear var(--mote-delay, 0s) infinite !important;
-}
-
-.zone-chip {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--color-brass);
-    border: 1px solid color-mix(in srgb, var(--color-brass) 45%, transparent);
-    border-radius: 2px;
-    padding: 0.15rem 0.4rem;
-    white-space: nowrap;
+body {
+	background-color: var(--color-night);
+	font-family: var(--font-text);
+	font-size: 1.125rem;
+	color: var(--color-robe);
+	accent-color: var(--color-trim);
 }
 
 ::selection {
-    background: var(--color-graffiti);
-    color: var(--color-void);
+	background: var(--color-rite);
+	color: var(--color-ink);
 }
 
-.sigil-ring {
-    background:
-        repeating-conic-gradient(
-            from 0deg,
-            transparent 0 14deg,
-            color-mix(in srgb, var(--color-graffiti) 26%, transparent) 14deg 15deg
-        ),
-        radial-gradient(
-            circle,
-            transparent 47%,
-            color-mix(in srgb, var(--color-brass) 40%, transparent) 47.3% 47.6%,
-            transparent 48%
-        );
-    -webkit-mask-image: radial-gradient(circle, #000 0 55%, transparent 63%);
-    mask-image: radial-gradient(circle, #000 0 55%, transparent 63%);
-    animation: sigil-spin 180s linear infinite;
+:focus-visible {
+	outline: 3px solid var(--color-rite);
+	outline-offset: 4px;
+	border-radius: 4px;
 }
 
-@keyframes sigil-spin {
-    to {
-        transform: rotate(360deg);
-    }
+/* tinted by the element's own background, shaped by the shared smoke texture */
+.smoke {
+	mask: url('../lib/assets/smoke.svg') center / 1100px;
+}
+
+/* Card stock. Every card type in the archetype keeps its printed frame colour. */
+.frame {
+	position: relative;
+	border: 8px solid #434a6b;
+	border-radius: 8px;
+	background:
+		url('../lib/assets/smoke.svg') center / 700px,
+		var(--stock);
+	background-blend-mode: soft-light;
+	color: var(--color-ink);
+	box-shadow:
+		inset 2px 2px 1px rgb(255 255 255 / 0.4),
+		inset -2px -2px 1px rgb(0 0 0 / 0.35),
+		0 28px 50px -18px rgb(0 0 0 / 0.75);
+}
+
+.frame-effect {
+	--stock: #c9692f;
+	--box: #f6e4d6;
+}
+
+.frame-spell {
+	--stock: #086353;
+	--box: #e0f1e9;
+}
+
+.frame-fusion {
+	--stock: #ae6bc8;
+	--box: #eee0f4;
+}
+
+.frame-link {
+	--stock: #0e5897;
+	--box: #e0eaf7;
+}
+
+.plate {
+	border: 4px solid;
+	border-color: rgb(255 255 255 / 0.45) rgb(0 0 0 / 0.28) rgb(0 0 0 / 0.36) rgb(255 255 255 / 0.32);
+	font-family: var(--font-name);
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.textbox {
+	border: 5px solid transparent;
+	background:
+		linear-gradient(#b1452a 0 0) left top / 13px 13px no-repeat border-box,
+		linear-gradient(#b1452a 0 0) right top / 13px 13px no-repeat border-box,
+		linear-gradient(#b1452a 0 0) left bottom / 13px 13px no-repeat border-box,
+		linear-gradient(#b1452a 0 0) right bottom / 13px 13px no-repeat border-box,
+		linear-gradient(var(--box) 0 0) padding-box,
+		repeating-linear-gradient(45deg, #d29a3f 0 3px, #a5582a 3px 5px) border-box;
+	color: var(--color-ink);
+}
+
+[data-attribute='DARK'] {
+	--attribute: #a04be0;
+	--attribute-deep: #22093c;
+}
+[data-attribute='LIGHT'] {
+	--attribute: #e2bd4c;
+	--attribute-deep: #4a380c;
+}
+[data-attribute='EARTH'] {
+	--attribute: #d08a45;
+	--attribute-deep: #3a2110;
+}
+[data-attribute='WATER'] {
+	--attribute: #3a9df0;
+	--attribute-deep: #06244d;
+}
+[data-attribute='FIRE'] {
+	--attribute: #ee5334;
+	--attribute-deep: #430d08;
+}
+[data-attribute='WIND'] {
+	--attribute: #3fc985;
+	--attribute-deep: #06331f;
+}
+[data-attribute='SPELL'] {
+	--attribute: #2fa694;
+	--attribute-deep: #04332c;
+}
+
+.seal {
+	display: grid;
+	place-items: center;
+	flex: none;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 28%, var(--attribute), var(--attribute-deep) 82%);
+	box-shadow: 0 2px 3px rgb(0 0 0 / 0.45);
+	font-family: var(--font-seal);
+	font-weight: 700;
+	line-height: 1;
+	color: #fff;
+	text-shadow:
+		0 0 3px var(--attribute-deep),
+		0 1px 2px var(--attribute-deep);
+}
+
+@supports (animation-timeline: scroll()) {
+	.turn-on-scroll {
+		animation: turn linear both;
+		animation-timeline: scroll(root);
+	}
+}
+
+@keyframes turn {
+	to {
+		transform: rotate(300deg);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-    .mote-item,
-    .sigil-ring {
-        animation: none !important;
-    }
+	html {
+		scroll-behavior: auto;
+	}
+	.turn-on-scroll {
+		animation: none;
+	}
 }
