@@ -1,13 +1,11 @@
 <script lang="ts">
 	import DuelCard from './DuelCard.svelte';
 	import SummoningCircle from './SummoningCircle.svelte';
-	import { projects, seals, setCard } from '$lib/data';
-
-	const slots = [...projects, setCard];
+	import { projects, seals } from '$lib/data';
 
 	let active = $state(0);
 	let peek = $state<number | null>(null);
-	const shown = $derived(slots[peek ?? active]);
+	const shown = $derived(projects[peek ?? active]);
 
 	// the slot crossing the middle of the screen is the one the circle summons
 	function summons(node: HTMLElement, index: number) {
@@ -43,13 +41,12 @@
 				<div class="turning" style="--turn:{active * -60}deg">
 					<SummoningCircle class="size-full" />
 					<ul>
-						{#each slots as slot, i (slot.name)}
+						{#each projects as slot, i (slot.name)}
 							<li style="--at:{i * 60}deg">
 								<a
 									href="#summon-{i}"
 									class="seal"
 									class:lit={i === active}
-									class:unsummoned={slot === setCard}
 									data-attribute={slot.attribute}
 									aria-label="{slot.attribute}: {slot.name}"
 									onpointerenter={() => (peek = i)}
@@ -91,14 +88,6 @@
 					/>
 				</li>
 			{/each}
-			<li id="summon-{projects.length}" class="slot" use:summons={projects.length}>
-				<!-- a set monster lies sideways -->
-				<div class="set-card frame mx-auto grid max-w-[34rem] place-items-center overflow-hidden">
-					<SummoningCircle class="col-start-1 row-start-1 h-[88%] text-trim" />
-				</div>
-				<h3 class="mt-5 text-center font-name text-[1.6rem] font-bold">{setCard.name}</h3>
-				<p class="text-center text-mist">{setCard.body}</p>
-			</li>
 		</ol>
 	</div>
 </section>
@@ -154,12 +143,6 @@
 		border-color: #fff;
 	}
 
-	.turning .unsummoned:not(.lit) {
-		background: var(--color-night);
-		border-color: var(--attribute);
-		color: var(--attribute);
-	}
-
 	.called {
 		position: absolute;
 		inset: 30%;
@@ -168,11 +151,6 @@
 		font-size: max(1rem, calc(var(--size) * 0.05));
 		text-align: center;
 		color: var(--color-robe);
-	}
-
-	.set-card {
-		--stock: #231544;
-		aspect-ratio: 86 / 59;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

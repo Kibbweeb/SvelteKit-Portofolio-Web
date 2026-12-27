@@ -5,6 +5,7 @@ import algorithmVisualizerShot from '$lib/assets/projects/algorithm-visualizer.p
 import unesaRentShot from '$lib/assets/projects/unesa-rent.png';
 import posyanduDigitalShot from '$lib/assets/projects/posyandu-digital.png';
 import churnPredictionShot from '$lib/assets/projects/churn-prediction.png';
+import containerMedicShot from '$lib/assets/projects/container-medic.png';
 import { siGithub, siGmail, siInstagram } from 'simple-icons';
 
 export const seals = {
@@ -131,14 +132,20 @@ export const projects: Project[] = [
 		atk: '2700',
 		def: '2100',
 		href: 'https://github.com/Kibbweeb/Churn-Prediction'
+	},
+	{
+		name: 'Container Medic',
+		kind: 'AI Agent/Fusion/Effect',
+		attribute: 'FIRE',
+		level: 8,
+		art: { src: containerMedicShot, alt: 'container-medic repository on GitHub' },
+		body: 'AI agent that works out why a Docker container broke, sends the fix to Telegram, and applies it only after you tap Approve. The model can only suggest; fixed code does the repair.',
+		materials: ['Python', 'LangGraph', 'Gemini', 'Docker'],
+		atk: '2500',
+		def: '2200',
+		href: 'https://github.com/Kibbweeb/container-medic'
 	}
 ];
-
-export const setCard = {
-	name: 'Set Card',
-	attribute: 'FIRE' as Attribute,
-	body: 'Face down. More projects are being summoned.'
-};
 
 // at most three: each contact is printed under one of the Link card's bottom arrows
 export const contacts = [
