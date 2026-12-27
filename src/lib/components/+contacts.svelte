@@ -1,8 +1,5 @@
 <script lang="ts">
-	import { siGmail, siGithub, siInstagram } from 'simple-icons';
 	import { contacts } from '$lib/data';
-
-	const icons = { mail: siGmail, github: siGithub, instagram: siInstagram };
 
 	const arrows = [
 		{ x: 0, y: 0, turn: -45 },
@@ -72,7 +69,7 @@
 								fill="currentColor"
 								aria-hidden="true"
 							>
-								<path d={icons[contact.icon].path} />
+								<path d={contact.icon.path} />
 							</svg>
 							<span class="min-w-0">
 								<span class="block font-name text-2xl leading-tight font-bold">{contact.label}</span

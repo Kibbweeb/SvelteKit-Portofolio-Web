@@ -98,13 +98,14 @@
 		</div>
 
 		<div class="art" class:summoned={frame === 'fusion'}>
-			{#if frame === 'fusion'}
-				<div class="smoke absolute inset-0 bg-white/70"></div>
-				<SummoningCircle class="rite" />
-				<img src={art.src} alt={art.alt} loading="lazy" decoding="async" />
-			{:else}
-				<img src={art.src} alt={art.alt} fetchpriority="high" />
-			{/if}
+			<div class="smoke absolute inset-0 bg-white/70"></div>
+			<SummoningCircle class="rite" />
+			<img
+				src={art.src}
+				alt={art.alt}
+				loading={frame === 'fusion' ? 'lazy' : 'eager'}
+				decoding="async"
+			/>
 		</div>
 
 		<div class="textbox mt-2.5 px-2.5 pt-1 pb-0.5 text-base leading-snug">
@@ -180,18 +181,32 @@
 		overflow: hidden;
 		border: 6px solid;
 		border-color: #8d97b8 #59627f #4a5270 #7b86a8;
-		background: var(--attribute-deep);
+		background: radial-gradient(
+			circle at 50% 45%,
+			var(--color-rite),
+			var(--color-flame) 38%,
+			#131c86 72%,
+			var(--color-night)
+		);
 	}
 
+	/* the invoker stands in front of the circle, lit by the flame behind */
 	.art img {
 		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: 50% 100%;
-		transform: scale(1.35);
-		transform-origin: 50% 88%;
+		top: 5%;
+		left: 11%;
+		width: 78%;
+		filter: drop-shadow(0 0 7px var(--color-rite));
+	}
+
+	/* flame light rising from the bottom of the art */
+	.art:not(.summoned)::after {
+		content: '';
+		position: absolute;
+		inset: 62% 0 0;
+		background: linear-gradient(transparent, var(--color-flame));
+		mix-blend-mode: screen;
+		opacity: 0.45;
 	}
 
 	/* the project screenshot plays the monster: it climbs out of the circle at an angle */
@@ -220,6 +235,7 @@
 		width: 135%;
 		height: auto;
 		aspect-ratio: 1917 / 902;
+		object-fit: cover;
 		object-position: 0 0;
 		border-radius: 3px;
 		transform: rotateX(12deg) rotateY(-24deg) rotateZ(3deg);

@@ -31,7 +31,7 @@
 
 	<div
 		id="projects"
-		class="mx-auto grid max-w-7xl scroll-mt-20 grid-cols-1 gap-x-12 px-5 sm:px-8 lg:scroll-mt-14 lg:grid-cols-2"
+		class="mx-auto grid max-w-7xl scroll-mt-24 grid-cols-1 gap-x-12 px-5 sm:px-8 lg:scroll-mt-14 lg:grid-cols-2"
 	>
 		<div class="lg:sticky lg:top-14 lg:flex lg:h-[calc(100svh-3.5rem)] lg:flex-col lg:self-start">
 			<h2 class="font-name text-5xl leading-none font-extrabold sm:text-6xl lg:pt-10">Projects</h2>

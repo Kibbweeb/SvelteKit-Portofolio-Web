@@ -1,9 +1,11 @@
-import profilePhoto from '$lib/assets/profile.jpeg';
+// drawn from profile.jpeg, transparent so the card can put its own art behind it
+import profilePhoto from '$lib/assets/invoker.svg';
 import fixmyunesaShot from '$lib/assets/projects/fixmyunesa.png';
 import algorithmVisualizerShot from '$lib/assets/projects/algorithm-visualizer.png';
 import unesaRentShot from '$lib/assets/projects/unesa-rent.png';
 import posyanduDigitalShot from '$lib/assets/projects/posyandu-digital.png';
 import churnPredictionShot from '$lib/assets/projects/churn-prediction.png';
+import { siGithub, siGmail, siInstagram } from 'simple-icons';
 
 export const seals = {
 	EARTH: '地',
@@ -37,17 +39,8 @@ export const profile = {
 		'Backend duelist. I build the engine under the hood, then make it look like it was always there.',
 	effect:
 		'If this card is Normal Summoned: You can add 1 schema and 1 API contract to the field. Once per turn (Quick Effect): You can target 1 Postgres row; follow it until it becomes a pixel.',
-	photo: { src: profilePhoto, alt: 'Portrait of Ahmad Syakiebul Insyirahi' },
-	bio: [
-		'I am an Informatics Engineering undergraduate at Universitas Negeri Surabaya, currently in my second year and still enjoying the part where everything breaks.',
-		'It started with curiosity about how things work and turned into a preference for the backend: schema design, API contracts, and the unglamorous work that keeps the rest of the site standing.',
-		'The plan is full-stack. Following a byte from a Postgres row to a pixel is the only way to build something that survives its first real user.',
-		'Always open to a conversation about architecture, strange bugs, or the correct way to center a div.'
-	],
-	links: [
-		{ label: 'GitHub', href: 'https://github.com/Kibbweeb' },
-		{ label: 'Email', href: 'mailto:syakiebinsyirahi326@gmail.com' }
-	]
+	photo: { src: profilePhoto, alt: 'Illustrated portrait of Ahmad Syakiebul Insyirahi' },
+	bio: 'Second-year Informatics Engineering undergraduate at Universitas Negeri Surabaya. I lean backend: schema design, API contracts, and the unglamorous work that keeps the rest of the site standing.'
 };
 
 export const experience = [
@@ -153,18 +146,18 @@ export const contacts = [
 		label: 'Email',
 		value: 'syakiebinsyirahi326@gmail.com',
 		href: 'mailto:syakiebinsyirahi326@gmail.com',
-		icon: 'mail'
+		icon: siGmail
 	},
 	{
 		label: 'GitHub',
 		value: '@Kibbweeb',
 		href: 'https://github.com/Kibbweeb',
-		icon: 'github'
+		icon: siGithub
 	},
 	{
 		label: 'Instagram',
 		value: '@kibbweeb_',
 		href: 'https://instagram.com/kibbweeb_',
-		icon: 'instagram'
+		icon: siInstagram
 	}
 ] as const;

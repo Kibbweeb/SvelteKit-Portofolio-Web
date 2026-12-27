@@ -80,7 +80,7 @@
 	</div>
 {/snippet}
 
-<section id="tech" class="scroll-mt-14 px-5 pt-28 sm:px-8">
+<section id="tech" class="px-5 pt-28 sm:px-8">
 	<div class="frame frame-spell mx-auto max-w-6xl p-3 sm:p-5">
 		<header class="plate flex items-center justify-between gap-3 py-1.5 pr-2 pl-4 text-white">
 			<h2 class="text-[clamp(1.35rem,7vw,3rem)] font-extrabold">Technologies</h2>

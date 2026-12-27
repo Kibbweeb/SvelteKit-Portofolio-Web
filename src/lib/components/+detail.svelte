@@ -15,7 +15,7 @@
 {/snippet}
 
 <!-- the ivory robe: stepped hem above and below, one open spread between -->
-<section id="experience" class="relative isolate scroll-mt-14 overflow-clip bg-robe text-ink">
+<section id="experience" class="relative isolate overflow-clip bg-robe text-ink">
 	<div class="hem relative -mb-6"></div>
 	<SummoningCircle
 		class="absolute top-1/2 -right-60 -z-10 w-[30rem] -translate-y-1/2 text-trim/60 max-xl:hidden"
